@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Restaurants | TableBook</title>
+
+  <!-- Tailwind CSS (CDN, utility-first styling) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#EA5B2F',
+              dark: '#0F1B2D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../css/style.css" onerror="this.onerror=null; this.href='css/style.css';" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="sticky top-0 z-50 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center gap-8">
+      <a href="../index.html" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-brand-orange flex items-center justify-center text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+        <span class="font-bold text-lg text-brand-dark">TableBook</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="restaurants.html" class="nav-link nav-link-active">Restaurants</a>
+        <a href="bookings.html" class="nav-link">My Bookings</a>
+      </nav>
+
+      <form id="navSearchForm" class="flex-1 max-w-md hidden lg:block">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="navSearchInput" type="text" placeholder="Search restaurants or cuisines..."
+                 class="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-100 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
+        </div>
+      </form>
+
+      <div class="ml-auto flex items-center gap-4 text-sm font-medium shrink-0">
+        <a href="owner-dashboard.html" class="hidden sm:inline text-slate-500 hover:text-brand-dark transition">Owner Portal</a>
+        <a href="admin/dashboard.html" class="hidden sm:inline text-slate-500 hover:text-brand-dark transition">Admin</a>
+        <button id="openLoginBtn" class="hidden sm:inline px-4 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Log In</button>
+        <button id="openRegisterBtn" class="px-4 py-2 rounded-lg bg-brand-orange text-white hover:bg-orange-600 transition">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PAGE HEADER ============ -->
+  <div class="max-w-7xl mx-auto px-6 pt-8">
+    <h1 class="text-2xl font-bold text-brand-dark">All Restaurants</h1>
+    <p id="resultsCount" class="text-sm text-slate-500 mt-1"></p>
+  </div>
+
+  <!-- ============ MAIN LAYOUT: SIDEBAR + GRID ============ -->
+  <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col lg:flex-row gap-6 items-start">
+
+    <!-- ---------- SIDEBAR FILTERS ---------- -->
+    <aside class="w-full lg:w-64 shrink-0 bg-white border border-slate-100 rounded-xl p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-semibold text-brand-dark text-sm">Filters</h2>
+        <button id="clearFiltersBtn" class="text-xs font-medium text-brand-orange hover:underline">Clear All</button>
+      </div>
+
+      <!-- Sort By -->
+      <fieldset class="mb-5">
+        <legend class="text-xs font-semibold text-slate-500 mb-2">Sort By</legend>
+        <div class="space-y-2 text-sm">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="sortBy" value="rating" checked class="accent-brand-orange" />
+            Rating
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="sortBy" value="distance" class="accent-brand-orange" />
+            Distance
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="sortBy" value="popularity" class="accent-brand-orange" />
+            Popularity
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="sortBy" value="price" class="accent-brand-orange" />
+            Price
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Min Rating -->
+      <fieldset class="mb-5">
+        <legend class="text-xs font-semibold text-slate-500 mb-2">Min Rating</legend>
+        <div class="space-y-2 text-sm">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="minRating" value="0" checked class="accent-brand-orange" />
+            Any rating
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="minRating" value="3.5" class="accent-brand-orange" />
+            3.5+ ★
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="minRating" value="4" class="accent-brand-orange" />
+            4+ ★
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="minRating" value="4.5" class="accent-brand-orange" />
+            4.5+ ★
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Max Starting Price -->
+      <fieldset class="mb-5">
+        <legend class="text-xs font-semibold text-slate-500 mb-2">Max Starting Price</legend>
+        <div class="space-y-2 text-sm">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="maxPrice" value="0" checked class="accent-brand-orange" />
+            Any price
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="maxPrice" value="200" class="accent-brand-orange" />
+            Up to ৳200
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="maxPrice" value="300" class="accent-brand-orange" />
+            Up to ৳300
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="maxPrice" value="500" class="accent-brand-orange" />
+            Up to ৳500
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Special Offers Only -->
+      <label class="flex items-center gap-2 text-sm cursor-pointer">
+        <input type="checkbox" id="specialOffersOnly" class="accent-brand-orange w-4 h-4" />
+        Special Offers Only
+      </label>
+    </aside>
+
+    <!-- ---------- RESTAURANT GRID ---------- -->
+    <div class="flex-1 w-full">
+      <div id="restaurantGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Restaurant cards injected by js/restaurants.js -->
+      </div>
+
+      <!-- Empty state (hidden unless a filter/search yields zero results) -->
+      <div id="emptyState" class="hidden text-center py-20">
+        <p class="text-slate-400 text-sm">No restaurants match your filters.</p>
+        <button id="emptyStateClearBtn" class="mt-3 text-sm font-medium text-brand-orange hover:underline">Clear filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ AUTH MODAL (Log In / Register) ============ -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+    <div class="bg-white rounded-xl w-full max-w-sm p-6 relative">
+      <button id="closeAuthModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="authModalTitle" class="text-lg font-bold text-brand-dark mb-4">Log In</h3>
+      <form id="authForm" class="space-y-3">
+        <input type="email" required placeholder="Email address" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
+        <input type="password" required placeholder="Password" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-brand-orange text-white font-semibold hover:bg-orange-600 transition">
+          Continue
+        </button>
+      </form>
+      <p class="text-xs text-slate-400 mt-4 text-center">This is a demo form — no real account is created.</p>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-3 rounded-lg bg-brand-dark text-white text-sm shadow-lg"></div>
+
+  <script src="../js/main.js" onerror="this.onerror=null; this.src='js/main.js';"></script>
+  <script src="../js/restaurants.js" onerror="this.onerror=null; this.src='js/restaurants.js';"></script>
+</body>
+</html>

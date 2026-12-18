@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableBook | Book Your Perfect Dining Experience</title>
+
+  <!-- Tailwind CSS (CDN, utility-first styling) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#EA5B2F',
+              dark: '#0F1B2D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom styles (only what Tailwind can't do cleanly) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="sticky top-0 z-50 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center gap-8">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-brand-orange flex items-center justify-center text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+        <span class="font-bold text-lg text-brand-dark">TableBook</span>
+      </a>
+
+      <!-- Nav links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="nav-link nav-link-active">Home</a>
+        <a href="pages/restaurants.html" class="nav-link">Restaurants</a>
+        <a href="pages/bookings.html" class="nav-link">My Bookings</a>
+      </nav>
+
+      <!-- Search -->
+      <form id="navSearchForm" class="flex-1 max-w-md hidden lg:block">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="navSearchInput" type="text" placeholder="Search restaurants or cuisines..."
+                 class="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-100 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
+        </div>
+      </form>
+
+      <!-- Right actions -->
+      <div class="ml-auto flex items-center gap-4 text-sm font-medium shrink-0">
+        <a href="pages/owner-dashboard.html" class="hidden sm:inline text-slate-500 hover:text-brand-dark transition">Owner Portal</a>
+        <a href="pages/admin/dashboard.html" class="hidden sm:inline text-slate-500 hover:text-brand-dark transition">Admin</a>
+        <button id="openLoginBtn" class="hidden sm:inline px-4 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Log In</button>
+        <button id="openRegisterBtn" class="px-4 py-2 rounded-lg bg-brand-orange text-white hover:bg-orange-600 transition">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="relative">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80"
+           alt="Restaurant interior" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-brand-dark/70 to-brand-dark/90"></div>
+    </div>
+
+    <div class="relative max-w-3xl mx-auto px-6 py-28 text-center">
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight text-white">
+        Book Your Perfect<br />
+        <span class="text-brand-orange">Dining Experience</span>
+      </h1>
+      <p class="mt-4 text-slate-200 text-base sm:text-lg">
+        Discover top restaurants, check availability, and reserve your table in seconds — no phone calls needed.
+      </p>
+
+      <!-- Hero search -->
+      <form id="heroSearchForm" class="mt-8 flex flex-col sm:flex-row gap-3 bg-transparent">
+        <input id="heroSearchInput" type="text" placeholder="Search by restaurant name or cuisine..."
+               class="flex-1 px-4 py-3 rounded-lg text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange" />
+        <button type="submit" class="px-6 py-3 rounded-lg bg-brand-orange text-white font-semibold hover:bg-orange-600 transition">
+          Search
+        </button>
+      </form>
+
+      <!-- Trust badges -->
+      <ul class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-200">
+        <li class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-4 h-4 text-emerald-400"><path d="M20 6 9 17l-5-5"/></svg>
+          Free Reservations
+        </li>
+        <li class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-4 h-4 text-emerald-400"><path d="M20 6 9 17l-5-5"/></svg>
+          Instant Confirmation
+        </li>
+        <li class="flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-4 h-4 text-emerald-400"><path d="M20 6 9 17l-5-5"/></svg>
+          Pre-order Food
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ POPULAR RESTAURANTS ============ -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-brand-dark">Popular Restaurants</h2>
+        <p class="text-slate-500 text-sm mt-1">Top-rated restaurants near you</p>
+      </div>
+      <a href="pages/restaurants.html" class="hidden sm:flex items-center gap-1 px-4 py-2 text-sm font-medium border border-slate-200 rounded-lg hover:bg-slate-50 transition">
+        View All Restaurants
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div id="restaurantGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Restaurant cards injected by js/main.js -->
+    </div>
+  </section>
+
+  <!-- ============ BROWSE BY CUISINE ============ -->
+  <section class="max-w-7xl mx-auto px-6 py-10">
+    <h2 class="text-2xl font-bold text-brand-dark">Browse by Cuisine</h2>
+    <p class="text-slate-500 text-sm mt-1 mb-6">Find restaurants serving your favorite food</p>
+
+    <div id="cuisineGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-4">
+      <!-- Cuisine cards injected by js/main.js -->
+    </div>
+  </section>
+
+  <!-- ============ FEATURED OFFERS ============ -->
+  <section class="max-w-7xl mx-auto px-6 py-10">
+    <h2 class="text-2xl font-bold text-brand-dark">Featured Offers</h2>
+    <p class="text-slate-500 text-sm mt-1 mb-6">Exclusive deals for TableBook customers</p>
+
+    <div id="offerGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <!-- Offer cards injected by js/main.js -->
+    </div>
+  </section>
+
+  <!-- ============ STATS BAR ============ -->
+  <section class="bg-brand-orange">
+    <div id="statsGrid" class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-center text-white">
+      <!-- Stats injected by js/main.js -->
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-brand-dark text-slate-300">
+    <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-4 gap-10">
+      <div>
+        <a href="index.html" class="flex items-center gap-2 mb-3">
+          <span class="w-8 h-8 rounded-lg bg-brand-orange flex items-center justify-center text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </span>
+          <span class="font-bold text-lg text-white">TableBook</span>
+        </a>
+        <p class="text-sm text-slate-400">Your trusted platform for discovering restaurants and booking tables across Bangladesh.</p>
+      </div>
+
+      <div>
+        <h3 class="text-white font-semibold mb-3 text-sm">For Customers</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="pages/restaurants.html" class="hover:text-white transition">Browse Restaurants</a></li>
+          <li><a href="pages/bookings.html" class="hover:text-white transition">My Bookings</a></li>
+          <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+          <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-white font-semibold mb-3 text-sm">For Restaurants</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="pages/owner-dashboard.html" class="hover:text-white transition">List Your Restaurant</a></li>
+          <li><a href="pages/owner-dashboard.html" class="hover:text-white transition">Owner Portal</a></li>
+          <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+          <li><a href="#" class="hover:text-white transition">Partner Support</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-white font-semibold mb-3 text-sm">Company</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white transition">About Us</a></li>
+          <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-white transition">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400">
+        <span>© 2025 TableBook. All rights reserved.</span>
+        <span>Made in Bangladesh 🇧🇩</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ AUTH MODAL (Log In / Register) ============ -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+    <div class="bg-white rounded-xl w-full max-w-sm p-6 relative">
+      <button id="closeAuthModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="authModalTitle" class="text-lg font-bold text-brand-dark mb-4">Log In</h3>
+      <form id="authForm" class="space-y-3">
+        <input type="email" required placeholder="Email address" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
+        <input type="password" required placeholder="Password" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-brand-orange text-white font-semibold hover:bg-orange-600 transition">
+          Continue
+        </button>
+      </form>
+      <p class="text-xs text-slate-400 mt-4 text-center">This is a demo form — no real account is created.</p>
+    </div>
+  </div>
+
+  <!-- ============ TOAST (confirmation messages) ============ -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-3 rounded-lg bg-brand-dark text-white text-sm shadow-lg"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

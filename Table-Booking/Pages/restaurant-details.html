@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Restaurant Details - TableBook</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="../css/style.css" onerror="this.onerror=null; this.href='css/style.css';" />
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- ============================= NAVBAR ============================= -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center gap-8">
+      <!-- Logo -->
+      <a href="../index.html" class="flex items-center gap-2 flex-shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center">
+          <span class="w-3 h-3 bg-white rounded-sm block"></span>
+        </span>
+        <span class="font-bold text-gray-900 text-lg">TableBook</span>
+      </a>
+
+      <!-- Nav links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-600 flex-shrink-0">
+        <a href="../index.html" class="hover:text-gray-900">Home</a>
+        <a href="restaurants.html" class="hover:text-gray-900">Restaurants</a>
+        <a href="bookings.html" class="hover:text-gray-900">My Bookings</a>
+      </nav>
+
+      <!-- Search -->
+      <div class="flex-1 max-w-md">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+          <input id="nav-search" type="text" placeholder="Search restaurants or cuisines..."
+            class="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-orange-300 focus:bg-white" />
+        </div>
+      </div>
+
+      <!-- Right side -->
+      <div class="hidden lg:flex items-center gap-4 text-sm text-gray-600 flex-shrink-0">
+        <a href="owner-dashboard.html" class="hover:text-gray-900">Owner Portal</a>
+        <a href="admin/dashboard.html" class="hover:text-gray-900">Admin</a>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button id="login-btn" class="px-4 py-2 text-sm font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Log In</button>
+        <button id="register-btn" class="px-4 py-2 text-sm font-medium bg-orange-500 text-white rounded-lg hover:bg-orange-600">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================= MAIN ============================= -->
+  <main class="max-w-7xl mx-auto px-6 py-6">
+
+    <!-- Back link -->
+    <a href="restaurants.html" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800 mb-4">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+      </svg>
+      Back to Restaurants
+    </a>
+
+    <!-- Gallery -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="md:col-span-2 h-[280px] md:h-[400px] rounded-xl overflow-hidden bg-black">
+        <img id="hero-image" src="" alt="" class="w-full h-full object-contain" />
+      </div>
+      <div class="h-[280px] md:h-[400px] rounded-xl overflow-hidden bg-black">
+        <img id="side-image" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+    </div>
+
+    <!-- Content grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- LEFT: details -->
+      <div class="lg:col-span-2">
+        <h1 id="restaurant-name" class="text-3xl font-bold text-gray-900 mb-1">Loading...</h1>
+        <p id="restaurant-sub" class="text-gray-500 mb-3"></p>
+
+        <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600 mb-4">
+          <span id="restaurant-stars" class="flex items-center gap-0.5"></span>
+          <span id="restaurant-rating" class="font-semibold text-gray-900"></span>
+          <span id="restaurant-reviews" class="text-gray-400"></span>
+          <span class="text-gray-300">|</span>
+          <span id="restaurant-distance"></span>
+          <span class="text-gray-300">|</span>
+          <span id="restaurant-price"></span>
+        </div>
+
+        <p id="restaurant-description" class="text-gray-600 mb-6 leading-relaxed"></p>
+
+        <!-- Info row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6 pb-6 border-b border-gray-200">
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-gray-400">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <div>
+              <p class="text-xs text-gray-400">Hours</p>
+              <p id="restaurant-hours" class="text-sm font-medium text-gray-800"></p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-gray-400">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+            </svg>
+            <div>
+              <p class="text-xs text-gray-400">Phone</p>
+              <p id="restaurant-phone" class="text-sm font-medium text-gray-800"></p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-gray-400">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z" />
+            </svg>
+            <div>
+              <p class="text-xs text-gray-400">Available Tables</p>
+              <p id="restaurant-tables" class="text-sm font-medium text-gray-800"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex items-center gap-6 border-b border-gray-200 mb-5">
+          <button data-tab="menu" class="pb-3 text-sm font-semibold text-orange-500 border-b-2 border-orange-500 -mb-px">Menu</button>
+          <button data-tab="facilities" class="pb-3 text-sm font-semibold text-gray-500 border-b-2 border-transparent -mb-px hover:text-gray-800">Facilities</button>
+          <button data-tab="reviews" class="pb-3 text-sm font-semibold text-gray-500 border-b-2 border-transparent -mb-px hover:text-gray-800">Reviews</button>
+        </div>
+
+        <!-- Menu panel -->
+        <div data-panel="menu">
+          <div class="relative mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            <input id="menu-search-input" type="text" placeholder="Search menu items..."
+              class="w-full sm:w-72 pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-300" />
+          </div>
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Facilities panel -->
+        <div data-panel="facilities" class="hidden">
+          <div id="facilities-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Reviews panel -->
+        <div data-panel="reviews" class="hidden">
+          <div id="reviews-list"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: reserve card -->
+      <div class="lg:col-span-1">
+        <div class="sticky top-24 bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-gray-900 mb-1">Reserve a Table</h3>
+          <p class="text-sm text-gray-500 mb-4">Free reservation — no advance payment required.</p>
+
+          <ul class="space-y-2 mb-4 text-sm text-gray-700">
+            <li class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 text-green-500 flex-shrink-0">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+              Free table reservation
+            </li>
+            <li class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 text-green-500 flex-shrink-0">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+              Instant confirmation
+            </li>
+            <li class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 text-green-500 flex-shrink-0">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+              Optional food pre-order
+            </li>
+          </ul>
+
+          <div class="bg-green-50 text-green-700 text-sm font-medium rounded-lg px-3 py-2 mb-4 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 flex-shrink-0">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
+            <span id="sidebar-tables-available"></span>
+          </div>
+
+          <button id="book-table-btn" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-lg transition-colors">
+            Book a Table
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js" onerror="this.onerror=null; this.src='js/main.js';"></script>
+  <script src="../js/restaurant-details.js" onerror="this.onerror=null; this.src='js/restaurant-details.js';"></script>
+</body>
+</html>

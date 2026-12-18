@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pre-order Food · TableBook</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            DEFAULT: '#EA4E1F',
+            dark: '#D8431A',
+            light: '#F2A688',
+            faint: '#FDEDE8'
+          }
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-[#F3F4F6] min-h-screen">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 h-[68px] flex items-center gap-8">
+      <a href="../index.html" class="flex items-center gap-2 shrink-0">
+        <span class="w-9 h-9 rounded-lg bg-brand flex items-center justify-center">
+          <span class="w-3.5 h-3.5 rounded-full border-2 border-white block"></span>
+        </span>
+        <span class="font-bold text-lg text-gray-900">TableBook</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-[15px] text-gray-700">
+        <a href="../index.html" class="hover:text-brand transition-colors">Home</a>
+        <a href="restaurants.html" class="hover:text-brand transition-colors">Restaurants</a>
+        <a href="bookings.html" class="hover:text-brand transition-colors">My Bookings</a>
+      </nav>
+
+      <div class="flex-1 max-w-md">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input id="global-search" type="text" placeholder="Search restaurants or cuisines..."
+            class="w-full pl-9 pr-3 py-2 rounded-lg bg-gray-100 text-sm text-gray-700 placeholder-gray-400 border border-transparent focus:outline-none focus:ring-2 focus:ring-brand/40 focus:bg-white transition" />
+        </div>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-5 text-[15px] text-gray-600 shrink-0">
+        <a href="owner-dashboard.html" class="hover:text-brand transition-colors">Owner Portal</a>
+        <a href="admin/dashboard.html" class="hover:text-brand transition-colors">Admin</a>
+        <a href="#" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors">Log In</a>
+        <a href="#" class="px-4 py-2 rounded-lg bg-brand text-white font-medium hover:bg-brand-dark transition-colors">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PAGE HEADER ============ -->
+  <div class="max-w-6xl mx-auto px-6 pt-10 flex items-start justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">Pre-order Food (Optional)</h1>
+      <p class="text-gray-500 mt-1">Skip this page if you prefer to order at the restaurant.</p>
+    </div>
+    <button id="skip-btn" type="button" class="text-gray-600 underline underline-offset-2 hover:text-brand transition whitespace-nowrap mt-1">
+      Skip pre-order
+    </button>
+  </div>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="max-w-6xl mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+    <!-- Left: menu -->
+    <div class="lg:col-span-2">
+      <!-- Category tabs -->
+      <div id="category-tabs" class="flex flex-wrap gap-2 mb-5"></div>
+
+      <!-- Food items -->
+      <div id="food-list" class="flex flex-col gap-4"></div>
+    </div>
+
+    <!-- Right: order summary -->
+    <aside class="lg:sticky lg:top-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <h2 class="font-bold text-lg text-gray-900">Order Summary</h2>
+
+        <div id="order-items" class="mt-4 min-h-[32px]">
+          <p id="order-empty" class="text-gray-400 text-sm">No items selected</p>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 mt-4 border-t border-gray-100">
+          <span class="font-bold text-gray-900">Total</span>
+          <span id="order-total" class="font-bold text-gray-900">৳0</span>
+        </div>
+
+        <button id="confirm-btn" type="button"
+          class="w-full flex items-center justify-center gap-2 mt-5 px-5 py-3 rounded-xl bg-brand text-white font-medium hover:bg-brand-dark transition">
+          Confirm Booking <span aria-hidden="true">→</span>
+        </button>
+
+        <button id="back-summary-btn" type="button"
+          class="w-full text-center text-sm text-gray-600 hover:text-brand transition mt-3">
+          <span aria-hidden="true">←</span> Back to Summary
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/food-menu.js"></script>
+</body>
+</html>

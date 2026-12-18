@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Restaurant Owner Dashboard | TableBook</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#EA5A2B', dark: '#D6491D' }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .fade-in { animation: fadeIn .25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: translateY(0);} }
+</style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 h-[64px] flex items-center justify-between gap-6">
+      <div class="flex items-center gap-8">
+        <a href="../index.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+          <span class="font-bold text-lg text-slate-900">TableBook</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-[15px] text-slate-600">
+          <a href="../index.html" class="hover:text-slate-900">Home</a>
+          <a href="restaurants.html" class="hover:text-slate-900">Restaurants</a>
+        </nav>
+      </div>
+
+      <div class="flex-1 max-w-md">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="navSearch" type="text" placeholder="Search restaurants or cuisines..."
+            class="w-full bg-slate-100 rounded-full pl-9 pr-4 py-2 text-sm text-slate-600 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/40" />
+        </div>
+      </div>
+
+      <button id="registerRestaurantBtn"
+        class="shrink-0 bg-brand hover:bg-brand-dark transition-colors text-white text-sm font-medium px-4 py-2.5 rounded-lg">
+        Register Restaurant
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- Title row -->
+    <div class="flex items-start justify-between mb-6">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-900">Restaurant Owner Dashboard</h1>
+        <p id="welcomeText" class="text-slate-500 mt-1">Welcome back</p>
+      </div>
+      <div class="bg-white p-2 rounded-md shadow-sm border border-slate-200">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https://tablebook.app/r/1" alt="Scan to view restaurant page" class="w-[92px] h-[92px]" />
+        <p class="text-center text-[10px] tracking-widest font-bold text-white bg-black -mx-2 -mb-2 mt-1 py-1">SCAN ME</p>
+      </div>
+    </div>
+
+    <!-- Stat cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="w-11 h-11 rounded-xl bg-rose-50 flex items-center justify-center text-xl mb-4">📅</div>
+        <p id="statBookings" class="text-3xl font-bold text-slate-900">-</p>
+        <p class="text-sm text-slate-500 mt-1">Today's Bookings</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center text-xl mb-4">💰</div>
+        <p id="statRevenue" class="text-3xl font-bold text-slate-900">-</p>
+        <p class="text-sm text-slate-500 mt-1">Revenue (This Month)</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center text-xl mb-4">🪑</div>
+        <p id="statTables" class="text-3xl font-bold text-slate-900">-</p>
+        <p class="text-sm text-slate-500 mt-1">Available Tables</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center text-xl mb-4">⏳</div>
+        <p id="statPending" class="text-3xl font-bold text-slate-900">-</p>
+        <p class="text-sm text-slate-500 mt-1">Pending Reservations</p>
+      </div>
+    </section>
+
+    <!-- Reservations + Table Status -->
+    <section class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6 mb-8 items-start">
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-slate-900">Today's Reservations</h2>
+          <input id="reservationFilter" type="text" placeholder="Filter by guest, ID or table..."
+            class="text-sm bg-slate-100 rounded-lg px-3 py-1.5 w-56 focus:outline-none focus:ring-2 focus:ring-brand/40 placeholder-slate-400" />
+        </div>
+        <p class="text-xs text-slate-400 mb-2">Click a row to view full booking details.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-slate-400 text-xs tracking-wide border-b border-slate-100">
+                <th class="pb-2 font-medium">BOOKING ID</th>
+                <th class="pb-2 font-medium">GUEST</th>
+                <th class="pb-2 font-medium">TIME</th>
+                <th class="pb-2 font-medium">TABLE</th>
+                <th class="pb-2 font-medium">STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="reservationsBody"></tbody>
+          </table>
+          <p id="noReservations" class="hidden text-center text-slate-400 py-8 text-sm">No reservations match that search.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <div class="flex items-center justify-between mb-5">
+          <div></div>
+          <button id="manageTablesBtn" class="text-brand text-sm font-medium hover:underline">Manage Tables</button>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Table Status</h3>
+        <ul id="tableStatusList" class="space-y-4"></ul>
+      </div>
+    </section>
+
+    <!-- Pre-Orders Today -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 max-w-2xl mb-8">
+      <h2 class="text-xl font-bold text-slate-900 mb-1">Pre-Orders Today</h2>
+      <p class="text-xs text-slate-400 mb-3">Click an entry to see exactly what was ordered.</p>
+      <ul id="preOrdersList" class="divide-y divide-slate-100"></ul>
+    </section>
+
+    <!-- Menu Management -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-slate-900">Menu Items</h2>
+        <button id="addMenuItemBtn" class="bg-brand hover:bg-brand-dark transition-colors text-white text-sm font-medium px-4 py-2 rounded-lg">
+          + Add Item
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-slate-400 text-xs tracking-wide border-b border-slate-100">
+              <th class="pb-2 font-medium">NAME</th>
+              <th class="pb-2 font-medium">CATEGORY</th>
+              <th class="pb-2 font-medium">PRICE</th>
+              <th class="pb-2 font-medium">STATUS</th>
+              <th class="pb-2 font-medium">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="menuItemsBody"></tbody>
+        </table>
+        <p id="noMenuItems" class="hidden text-center text-slate-400 py-8 text-sm">No menu items added yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MANAGE TABLES MODAL ===================== -->
+  <div id="tablesModal" class="hidden fixed inset-0 bg-black/40 z-40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-y-auto fade-in">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 sticky top-0 bg-white">
+        <h3 class="text-lg font-bold text-slate-900">Manage Tables</h3>
+        <button id="closeTablesModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+
+      <!-- Add / Edit table form -->
+      <form id="tableForm" class="px-6 pt-4 grid grid-cols-1 sm:grid-cols-4 gap-2">
+        <input type="hidden" name="id" />
+        <input name="table_number" placeholder="Table No. (e.g. T05)" required
+          class="col-span-1 sm:col-span-1 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+        <select name="table_type"
+          class="col-span-1 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40">
+          <option>Indoor</option><option>Outdoor</option><option>Couple</option><option>Family</option><option>Rooftop</option>
+        </select>
+        <input name="seats" type="number" min="1" placeholder="Seats" required
+          class="col-span-1 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+        <button type="submit" id="tableFormSubmitBtn"
+          class="col-span-1 bg-brand hover:bg-brand-dark transition-colors text-white rounded-lg text-sm font-medium">
+          Add Table
+        </button>
+        <button type="button" id="tableFormCancelEditBtn" class="hidden col-span-1 sm:col-span-4 text-xs text-slate-400 hover:text-slate-600 text-left">
+          Cancel editing
+        </button>
+      </form>
+
+      <div class="p-6 grid grid-cols-3 sm:grid-cols-4 gap-3" id="tablesGrid"></div>
+      <div class="px-6 pb-6 flex items-center gap-5 text-xs text-slate-500 flex-wrap">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>Available</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></span>Booked</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span>Maintenance</span>
+      </div>
+      <p class="px-6 pb-6 text-xs text-slate-400">Click a table to toggle Available ⇄ Maintenance. Use ✎ to edit, × to delete.</p>
+    </div>
+  </div>
+
+  <!-- ===================== MENU ITEM MODAL ===================== -->
+  <div id="menuItemModal" class="hidden fixed inset-0 bg-black/40 z-40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md fade-in">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h3 id="menuItemModalTitle" class="text-lg font-bold text-slate-900">Add Menu Item</h3>
+        <button id="closeMenuItemModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <form id="menuItemForm" class="p-6 space-y-4" novalidate>
+        <input type="hidden" name="id" />
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Item name</label>
+          <input name="name" type="text" required class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <p class="error-text hidden text-red-500 text-xs mt-1">Item name is required.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Price (৳)</label>
+            <input name="price" type="number" min="0" required class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+            <p class="error-text hidden text-red-500 text-xs mt-1">Enter a valid price.</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+            <select name="category" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40">
+              <option>Burger</option><option>Chicken</option><option>Pizza</option><option>Drinks</option><option>Desserts</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Image URL (optional)</label>
+          <input name="image" type="text" placeholder="https://..." class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+        </div>
+        <label class="flex items-center gap-2 text-sm text-slate-700">
+          <input type="checkbox" name="is_available" checked class="accent-brand w-4 h-4" /> Available on menu
+        </label>
+        <button type="submit" class="w-full bg-brand hover:bg-brand-dark transition-colors text-white font-medium py-2.5 rounded-lg">Save Item</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== BOOKING DETAILS MODAL ===================== -->
+  <div id="bookingDetailModal" class="hidden fixed inset-0 bg-black/40 z-40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md fade-in">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900">Booking Details</h3>
+        <button id="closeBookingDetailModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <dl id="bookingDetailBody" class="p-6 space-y-2.5 text-sm"></dl>
+    </div>
+  </div>
+
+  <!-- ===================== REGISTER RESTAURANT MODAL ===================== -->
+  <div id="registerModal" class="hidden fixed inset-0 bg-black/40 z-40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md fade-in">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900">Register Restaurant</h3>
+        <button id="closeRegisterModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <form id="registerForm" class="p-6 space-y-4" novalidate>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Restaurant name</label>
+          <input name="name" type="text" required class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <p class="error-text hidden text-red-500 text-xs mt-1">Restaurant name is required.</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Owner email</label>
+          <input name="email" type="email" required class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <p class="error-text hidden text-red-500 text-xs mt-1">Enter a valid email address.</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Number of tables</label>
+          <input name="tables" type="number" min="1" required class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <p class="error-text hidden text-red-500 text-xs mt-1">Enter at least 1 table.</p>
+        </div>
+        <button type="submit" class="w-full bg-brand hover:bg-brand-dark transition-colors text-white font-medium py-2.5 rounded-lg">Submit application</button>
+        <p id="registerSuccess" class="hidden text-emerald-600 text-sm text-center">Application submitted! We'll review it shortly.</p>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js" onerror="this.onerror=null; this.src='js/main.js';"></script>
+  <script src="../js/owner.js" onerror="this.onerror=null; this.src='js/owner.js';"></script>
+</body>
+</html>

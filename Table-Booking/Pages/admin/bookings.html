@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — All Bookings | TableBook</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { brand: { orange: '#EA5B2F', dark: '#0F1B2D' } } } } }
+</script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <header class="sticky top-0 z-50 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center gap-8">
+      <a href="../../index.html" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-brand-orange flex items-center justify-center text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+        <span class="font-bold text-lg text-brand-dark">TableBook</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../../index.html" class="nav-link">Home</a>
+        <a href="../restaurants.html" class="nav-link">Restaurants</a>
+      </nav>
+      <form id="navSearchForm" class="flex-1 max-w-md hidden lg:block">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="navSearchInput" type="text" placeholder="Search restaurants or cuisines..." class="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-100 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-6 pt-8 flex items-start justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-brand-dark">Admin Dashboard</h1>
+      <p class="text-sm text-slate-500 mt-1">Platform management &amp; analytics</p>
+    </div>
+    <span class="text-sm font-semibold text-brand-orange">Admin Access</span>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 mt-6 border-b border-slate-200">
+    <nav class="flex gap-8 text-sm font-medium">
+      <a href="dashboard.html" class="admin-tab pb-3 text-slate-500 hover:text-slate-700 border-b-2 border-transparent inline-block">Overview</a>
+      <a href="restaurants.html" class="admin-tab pb-3 text-slate-500 hover:text-slate-700 border-b-2 border-transparent inline-block">Restaurants</a>
+      <a href="customers.html" class="admin-tab pb-3 text-slate-500 hover:text-slate-700 border-b-2 border-transparent inline-block">Customers</a>
+      <a href="bookings.html" class="admin-tab admin-tab-active pb-3 text-brand-orange font-medium border-b-2 border-brand-orange inline-block">Bookings</a>
+    </nav>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <div class="bg-white border border-slate-100 rounded-xl overflow-hidden">
+      <div class="px-6 py-5 flex items-center justify-between gap-4">
+        <h2 class="font-bold text-brand-dark">All Bookings</h2>
+        <div class="flex items-center gap-3">
+          <select id="statusFilter" class="text-sm border border-slate-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-orange/40">
+            <option value="all">All statuses</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <input id="bookingSearch" type="text" placeholder="Search by ID, guest or restaurant..." class="text-sm border border-slate-200 rounded-lg px-3 py-1.5 w-64 focus:outline-none focus:ring-2 focus:ring-brand-orange/40" />
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-xs font-semibold text-slate-400 uppercase tracking-wide border-y border-slate-100 bg-slate-50/60">
+              <th class="px-6 py-3">Booking ID</th>
+              <th class="px-6 py-3">Customer</th>
+              <th class="px-6 py-3">Restaurant</th>
+              <th class="px-6 py-3">Date</th>
+              <th class="px-6 py-3">Guests</th>
+              <th class="px-6 py-3">Status</th>
+              <th class="px-6 py-3">Payment</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+        <p id="noBookingsResult" class="hidden text-center text-slate-400 py-10 text-sm">No bookings match your search.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+    <div class="bg-white rounded-xl w-full max-w-md p-6 relative">
+      <button id="closeBookingModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 class="text-lg font-bold text-brand-dark mb-4">Booking Details</h3>
+      <dl id="bookingModalBody" class="space-y-2.5 text-sm"></dl>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-3 rounded-lg bg-brand-dark text-white text-sm shadow-lg"></div>
+
+  <script src="../../js/admin.js" onerror="this.onerror=null; this.src='js/admin.js';"></script>
+</body>
+</html>

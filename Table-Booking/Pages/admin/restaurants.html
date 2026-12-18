@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — Restaurants | TableBook</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#EA5A2B', dark: '#D6491D' } } } } }
+</script>
+<style>
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .fade-in { animation: fadeIn .25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: translateY(0);} }
+</style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 h-[64px] flex items-center justify-between gap-6">
+      <div class="flex items-center gap-8">
+        <a href="../../index.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="font-bold text-lg text-slate-900">TableBook</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-[15px] text-slate-600">
+          <a href="../../index.html" class="hover:text-slate-900">Home</a>
+          <a href="../restaurants.html" class="hover:text-slate-900">Restaurants</a>
+        </nav>
+      </div>
+      <div class="flex-1 max-w-md">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="navSearch" type="text" placeholder="Search restaurants or cuisines..." class="w-full bg-slate-100 rounded-full pl-9 pr-4 py-2 text-sm text-slate-600 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/40" />
+        </div>
+      </div>
+      <div class="w-[168px]"></div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <div class="flex items-start justify-between mb-6">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-900">Admin Dashboard</h1>
+        <p class="text-slate-500 mt-1">Platform management &amp; analytics</p>
+      </div>
+      <span class="text-brand font-medium text-sm mt-1">Admin Access</span>
+    </div>
+
+    <nav class="flex items-center gap-8 border-b border-slate-200 mb-6 text-[15px]">
+      <a href="dashboard.html" class="pb-3 text-slate-500 hover:text-slate-700 border-b-2 border-transparent">Overview</a>
+      <a href="restaurants.html" class="pb-3 text-brand font-medium border-b-2 border-brand">Restaurants</a>
+      <a href="customers.html" class="pb-3 text-slate-500 hover:text-slate-700 border-b-2 border-transparent">Customers</a>
+      <a href="bookings.html" class="pb-3 text-slate-500 hover:text-slate-700 border-b-2 border-transparent">Bookings</a>
+    </nav>
+
+    <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-slate-400 text-xs tracking-wide bg-slate-50/60">
+              <th class="px-6 py-3 font-medium">RESTAURANT</th>
+              <th class="px-6 py-3 font-medium">CUISINE</th>
+              <th class="px-6 py-3 font-medium">RATING</th>
+              <th class="px-6 py-3 font-medium">LOCATION</th>
+              <th class="px-6 py-3 font-medium">TABLES</th>
+              <th class="px-6 py-3 font-medium">STATUS</th>
+              <th class="px-6 py-3 font-medium">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="restaurantsBody"></tbody>
+        </table>
+        <p id="noResults" class="hidden text-center text-slate-400 py-10 text-sm">No restaurants match your search.</p>
+      </div>
+    </section>
+    <p id="resultsCount" class="text-sm text-slate-400 mt-3"></p>
+  </main>
+
+  <div id="manageModal" class="hidden fixed inset-0 bg-black/40 z-40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md fade-in">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900">Manage Restaurant</h3>
+        <button id="closeManageModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <form id="manageForm" class="p-6 space-y-4" novalidate>
+        <input type="hidden" name="id" />
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Restaurant name</label>
+          <input name="name" type="text" required class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <p class="error-text hidden text-red-500 text-xs mt-1">Restaurant name is required.</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Cuisine</label>
+          <input name="cuisine" type="text" required class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <p class="error-text hidden text-red-500 text-xs mt-1">Cuisine is required.</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Total tables (managed by owner)</label>
+          <input name="tables_display" type="text" disabled class="w-full border border-slate-100 bg-slate-50 rounded-lg px-3 py-2 text-sm text-slate-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+          <select name="status" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Suspended">Suspended</option>
+          </select>
+        </div>
+        <div class="flex gap-3 pt-2">
+          <button type="button" id="deactivateBtn" class="flex-1 border border-red-200 text-red-600 hover:bg-red-50 transition-colors font-medium py-2.5 rounded-lg text-sm">Suspend Restaurant</button>
+          <button type="submit" class="flex-1 bg-brand hover:bg-brand-dark transition-colors text-white font-medium py-2.5 rounded-lg text-sm">Save changes</button>
+        </div>
+        <p id="manageSuccess" class="hidden text-emerald-600 text-sm text-center">Changes saved.</p>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../js/admin.js" onerror="this.onerror=null; this.src='js/admin.js';"></script>
+</body>
+</html>
